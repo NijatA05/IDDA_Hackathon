@@ -1,0 +1,130 @@
+/* Business Dashboard Styles */
+
+/* Chart Container Styles */
+.chart-container {
+    height: 240px;
+    position: relative;
+    width: 100%;
+}
+
+/* Ensure charts don't overflow */
+canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* Content Tab Transitions */
+.content-tab {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Conversation Item Hover */
+.conversation-item:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+/* Account Menu Animation */
+#accountMenu {
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+#accountMenu.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+/* Chart Container Responsive */
+@media (max-width: 1024px) {
+    .chart-container {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .chart-container {
+        height: 180px;
+    }
+}
+
+/* Notification Animation */
+@keyframes slide-in {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    backdrop-filter: blur(4px);
+}
+
+/* Modal Content Animation */
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-overlay > div {
+    animation: modal-fade-in 0.2s ease-out;
+}
+
+/* Theme Toggle Icon Transitions */
+.theme-toggle-sun,
+.theme-toggle-moon {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.theme-toggle-sun.hidden,
+.theme-toggle-moon.hidden {
+    display: none;
+}
+
+/* Dark Mode Specific Styles */
+.dark .conversation-item:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+/* Light Mode Specific Styles */
+:not(.dark) .conversation-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Smooth Theme Transitions */
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Prevent FOUC (Flash of Unstyled Content) */
+html {
+    color-scheme: light dark;
+}
+
